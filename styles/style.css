@@ -246,11 +246,11 @@
   }
 
   .content-section {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   }
 
   .section-articles {
-    grid-column: span 2;
+    grid-column: 2 / -1;
   }
 
   .content-section_factors .section-articles {
@@ -270,8 +270,15 @@
       'tape street street';
   }
 
+  .gallery__image {
+    block-size: 100%;
+    min-block-size: 0;
+  }
+
   .gallery__image_sunset {
     grid-area: sunset;
+    block-size: auto;
+    aspect-ratio: 5 / 2;
   }
 
   .gallery__image_ice-cream {
@@ -284,27 +291,12 @@
 
   .gallery__image_books {
     grid-area: books;
-  }
-
-  .gallery__image_street {
-    grid-area: street;
-  }
-  .gallery__image {
-  block-size: 100%;
-  min-block-size: 0;
-  }
-
-  .gallery__image_sunset {
-    block-size: auto;
-    aspect-ratio: 5 / 2;
-  }
-
-  .gallery__image_books {
     block-size: auto;
     aspect-ratio: 1 / 1;
   }
 
   .gallery__image_street {
+    grid-area: street;
     block-size: auto;
     aspect-ratio: 479 / 318;
   }
@@ -318,6 +310,10 @@
 
   .header__theme-menu-list {
     flex-direction: row;
+  }
+
+  .content-section {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .content-section_factors .section-articles {
